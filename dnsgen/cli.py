@@ -24,9 +24,7 @@ console = Console()
 
 def validate_wordlen(ctx: click.Context, param: click.Parameter, value: int) -> int:
     """Validate the word length parameter."""
-    if value < 1 or value > 100:
-        raise click.BadParameter("Word length must be between 1 and 100")
-    return value
+    pass
 
 
 def setup_generator(wordlist: Optional[Path], wordlen: int, fast: bool) -> dnsgen.DomainGenerator:

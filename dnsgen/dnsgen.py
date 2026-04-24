@@ -44,10 +44,7 @@ class DomainGenerator:
         """
 
         def decorator(func: PermutatorFunc) -> PermutatorFunc:
-            if fast:
-                self.fast_permutators.append(func)
-            self.permutators.append(func)
-            return func
+            pass
 
         return decorator
 
@@ -81,20 +78,12 @@ class DomainGenerator:
         Returns:
             Set of extracted words meeting the length criterion
         """
-        valid_tokens: Set[str] = set()
-
-        for domain in domains:
-            partition = self.partiate_domain(domain)[:-1]
-            tokens = set(itertools.chain(*[word.lower().split("-") for word in partition]))
-            tokens = tokens.union({word.lower() for word in partition})
-            valid_tokens.update({t for t in tokens if len(t) >= wordlen})
-
-        return valid_tokens
+        pass
 
     @property
     def active_permutators(self) -> List[PermutatorFunc]:
         """Get the list of currently active permutators."""
-        return self.fast_permutators if self.fast_mode else self.permutators
+        pass
 
     def generate(self, domains: List[str], wordlen: int = 5, fast_mode: bool = False) -> Iterator[str]:
         """
@@ -154,13 +143,7 @@ def create_generator(wordlist_path: Optional[str | pathlib.Path] = None) -> Doma
                    "admin.api.example.com"
                    "api.admin.example.com"
         """
-        domains = []
-        for w in generator.words:
-            for i in range(len(parts)):
-                tmp_parts = parts[:-1]
-                tmp_parts.insert(i, w)
-                domains.append(".".join(tmp_parts + [parts[-1]]))
-        return domains
+        pass
 
     @generator.register_permutator(fast=True)
     def modify_numbers(parts: DomainPartsType) -> List[str]:
@@ -178,26 +161,7 @@ def create_generator(wordlist_path: Optional[str | pathlib.Path] = None) -> Doma
                    "v3.api.example.com"
                    "v4.api.example.com"
         """
-        domains = []
-        parts_joined = ".".join(parts[:-1])
-        digits = re.findall(r"\d{1,3}", parts_joined)
-
-        for d in digits:
-            # Increase numbers
-            for m in range(generator.num_count):
-                replacement = str(int(d) + 1 + m).zfill(len(d))
-                tmp_domain = parts_joined.replace(d, replacement)
-                domains.append(f"{tmp_domain}.{parts[-1]}")
-
-            # Decrease numbers
-            for m in range(generator.num_count):
-                new_digit = int(d) - 1 - m
-                if new_digit >= 0:
-                    replacement = str(new_digit).zfill(len(d))
-                    tmp_domain = parts_joined.replace(d, replacement)
-                    domains.append(f"{tmp_domain}.{parts[-1]}")
-
-        return domains
+        pass
 
     @generator.register_permutator()
     def environment_prefix(parts: DomainPartsType) -> List[str]:
@@ -212,15 +176,7 @@ def create_generator(wordlist_path: Optional[str | pathlib.Path] = None) -> Doma
                    "prod.api.example.com"
                    "test.api.example.com"
         """
-        environments = ["dev", "staging", "uat", "prod", "test"]
-        domains = []
-
-        for env in environments:
-            tmp_parts = parts[:-1]
-            tmp_parts.insert(0, env)
-            domains.append(".".join(tmp_parts + [parts[-1]]))
-
-        return domains
+        pass
 
     @generator.register_permutator()
     def cloud_provider_additions(parts: DomainPartsType) -> List[str]:
@@ -238,17 +194,7 @@ def create_generator(wordlist_path: Optional[str | pathlib.Path] = None) -> Doma
                    "api-gcp.example.com"
                    ...
         """
-        cloud_terms = ["aws", "azure", "gcp", "k8s", "cloud"]
-        service_terms = ["api", "cdn", "storage", "auth", "db"]
-
-        domains = []
-        for term in cloud_terms:
-            for service in service_terms:
-                tmp_parts = parts[:-1]
-                tmp_parts.insert(0, f"{service}-{term}")
-                domains.append(".".join(tmp_parts + [parts[-1]]))
-
-        return domains
+        pass
 
     @generator.register_permutator()
     def region_prefixes(parts: DomainPartsType) -> List[str]:
@@ -263,15 +209,7 @@ def create_generator(wordlist_path: Optional[str | pathlib.Path] = None) -> Doma
                    "ap-south.api.example.com"
                    "eu-central.api.example.com"
         """
-        regions = ["us-east", "us-west", "eu-west", "eu-central", "ap-south", "ap-northeast", "sa-east", "af-south"]
-        domains = []
-
-        for region in regions:
-            tmp_parts = parts[:-1]
-            tmp_parts.insert(0, region)
-            domains.append(".".join(tmp_parts + [parts[-1]]))
-
-        return domains
+        pass
 
     @generator.register_permutator()
     def microservice_patterns(parts: DomainPartsType) -> List[str]:
@@ -287,17 +225,7 @@ def create_generator(wordlist_path: Optional[str | pathlib.Path] = None) -> Doma
                    "auth-api.example.com"
                    "user-api.example.com"
         """
-        services = ["auth", "user", "payment", "notification", "order", "inventory"]
-        suffixes = ["service", "svc", "api", "app"]
-        domains = []
-
-        for service in services:
-            for suffix in suffixes:
-                tmp_parts = parts[:-1]
-                tmp_parts.insert(0, f"{service}-{suffix}")
-                domains.append(".".join(tmp_parts + [parts[-1]]))
-
-        return domains
+        pass
 
     @generator.register_permutator()
     def internal_tooling(parts: DomainPartsType) -> List[str]:
@@ -313,21 +241,7 @@ def create_generator(wordlist_path: Optional[str | pathlib.Path] = None) -> Doma
                    "gitlab.tools.example.com"
                    "monitoring.tools.example.com"
         """
-        tools = ["jenkins", "gitlab", "grafana", "kibana", "prometheus", "monitoring", "jira"]
-        prefixes = ["internal", "tools", "admin"]
-        domains = []
-
-        for tool in tools:
-            for prefix in prefixes:
-                tmp_parts = parts[:-1]
-                tmp_parts.extend([prefix, tool])
-                domains.append(".".join(tmp_parts + [parts[-1]]))
-                # Also try tool first, then prefix
-                tmp_parts = parts[:-1]
-                tmp_parts.extend([tool, prefix])
-                domains.append(".".join(tmp_parts + [parts[-1]]))
-
-        return domains
+        pass
 
     @generator.register_permutator(fast=True)
     def common_ports(parts: DomainPartsType) -> List[str]:
@@ -342,20 +256,6 @@ def create_generator(wordlist_path: Optional[str | pathlib.Path] = None) -> Doma
                    "port-8080.api.example.com"
                    "port-8443.api.example.com"
         """
-        ports = ["8080", "8443", "3000", "5000", "9000", "8888"]
-        domains = []
-
-        for port in ports:
-            # Add port directly as subdomain
-            tmp_parts = parts[:-1]
-            tmp_parts.insert(0, port)
-            domains.append(".".join(tmp_parts + [parts[-1]]))
-
-            # Add with 'port-' prefix
-            tmp_parts = parts[:-1]
-            tmp_parts.insert(0, f"port-{port}")
-            domains.append(".".join(tmp_parts + [parts[-1]]))
-
-        return domains
+        pass
 
     return generator
